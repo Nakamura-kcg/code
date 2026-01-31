@@ -1,0 +1,14 @@
+# Maven / Java
+target/
+*.class
+*.jar
+
+# Logs
+*.log
+
+# SQLite
+*.db
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.todoapp.controller.TaskFormController"
+      spacing="14" styleClass="dialog-root">
+  <padding>
+    <Insets top="18" right="18" bottom="18" left="18"/>
+  </padding>
+
+  <HBox alignment="CENTER_LEFT">
+    <Text fx:id="titleLabel" text="新しいタスク" styleClass="h2"/>
+  </HBox>
+
+  <VBox spacing="6">
+    <Label text="タスク名" styleClass="field-label"/>
+    <TextField fx:id="titleField" promptText="タスク名を入力..." styleClass="field"/>
+  </VBox>
+
+  <VBox spacing="6">
+    <Label text="詳細" styleClass="field-label"/>
+    <TextArea fx:id="descArea" promptText="詳細を追加..." prefRowCount="4" wrapText="true" styleClass="field"/>
+  </VBox>
+
+  <GridPane hgap="12" vgap="10">
+    <columnConstraints>
+      <ColumnConstraints percentWidth="33"/>
+      <ColumnConstraints percentWidth="33"/>
+      <ColumnConstraints percentWidth="34"/>
+    </columnConstraints>
+
+    <VBox spacing="6" GridPane.columnIndex="0">
+      <Label text="優先度" styleClass="field-label"/>
+      <ComboBox fx:id="priorityBox" maxWidth="1.7976931348623157E308" styleClass="field"/>
+    </VBox>
+
+    <VBox spacing="6" GridPane.columnIndex="1">
+      <Label text="ステータス" styleClass="field-label"/>
+      <ComboBox fx:id="statusBox" maxWidth="1.7976931348623157E308" styleClass="field"/>
+    </VBox>
+
+    <VBox spacing="6" GridPane.columnIndex="2">
+      <Label text="期限" styleClass="field-label"/>
+      <DatePicker fx:id="duePicker" maxWidth="1.7976931348623157E308" styleClass="field"/>
+    </VBox>
+  </GridPane>
+
+  <HBox spacing="10" alignment="CENTER_RIGHT">
+    <Button text="キャンセル" onAction="#onCancel" styleClass="ghost-btn"/>
+    <Button text="保存" onAction="#onSave" styleClass="primary-btn"/>
+  </HBox>
+</VBox>
